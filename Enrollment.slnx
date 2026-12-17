@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Enrollment/Enrollment.csproj" Id="0e0fdb40-a4dd-4aea-a225-893c7f97296b" />
+  <Project Path="StudentEnrollmentSystem.Tests/StudentEnrollmentSystem.Tests.csproj" Id="296b6c61-3b5f-4085-9646-bf62913eac71" />
+</Solution>

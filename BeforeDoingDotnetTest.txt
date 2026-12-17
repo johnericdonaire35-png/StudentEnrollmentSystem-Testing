@@ -1,0 +1,53 @@
+Before doing this --> dotnet test --settings headed.runsettings
+
+do these 5 phpMyAdmin SQL queries:
+
+***Query 1 – Check AUTO101 and AUTO102***
+SELECT id, course_code, capacity, enrolled_count
+FROM class_schedules
+WHERE course_code IN ('AUTO101', 'AUTO102');
+
+
+***Query 2 – Reset enrollment records and counts***
+DELETE FROM enrollments
+WHERE (student_id = 4 AND schedule_id IN (1, 14))
+   OR (student_id = 1 AND schedule_id = 14);
+
+UPDATE class_schedules
+SET enrolled_count = (
+    SELECT COUNT(*)
+    FROM enrollments
+    WHERE schedule_id = 1
+)
+WHERE id = 1;
+
+UPDATE class_schedules
+SET capacity = 1,
+    enrolled_count = 0
+WHERE id = 14;
+
+
+***Query 3 – Verify IT101 and AUTO102***
+SELECT id, course_code, capacity, enrolled_count
+FROM class_schedules
+WHERE id IN (1, 14);
+
+
+***Query 4 – Verify capacity_test is enrolled in IT102***
+SELECT student_id, schedule_id
+FROM enrollments
+WHERE student_id = 4 AND schedule_id = 5;
+
+
+***Query 5 – Verify student1 enrollments and AUTO102 is empty***
+
+Run these as two separate SELECT statements:
+SELECT student_id, schedule_id
+FROM enrollments
+WHERE student_id = 1
+AND schedule_id IN (1, 5);
+
+SELECT student_id, schedule_id
+FROM enrollments
+WHERE schedule_id = 14;
+

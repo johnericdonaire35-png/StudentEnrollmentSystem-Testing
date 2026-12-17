@@ -1,0 +1,9 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+TestResults/
+.playwright/
+node_modules/
+packages/
